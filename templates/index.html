@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>miffy daydream home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="landing-bg">
+  <div class="landing-wrap">
+	<img src="/static/doodles/cloud.svg" class="cloud-float" style="top: 10%; left: -10%;">
+	<img src="/static/doodles/cloud.svg" class="cloud-float small" style="top: 60%; left: -15%;">		
+	<img src="/static/doodles/cloud.svg" class="cloud-float fast" style="top: 30%; left: -8%;">
+    <img class="doodle doodle-cloud" src="{{ url_for('static', filename='doodles/cloud.svg') }}">
+    <h1 class="landing-title">
+      if you need me,<br>i'll be dreaming up parallel worlds
+    </h1>
+    <a class="enter-btn" href="{{ url_for('gallery', category='wallpapers') }}">
+      ˗ˏˋ ♡ ˎˊ˗
+    </a>
+    <img class="doodle doodle-star" src="{{ url_for('static', filename='doodles/star.svg') }}">
+  </div>
+</body>
+</html>

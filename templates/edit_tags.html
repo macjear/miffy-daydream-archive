@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>tag editor</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="soft-bg">
+
+<h2>edit tags</h2>
+
+<div class="tag-editor">
+  {% for img in all_images %}
+    <div class="tag-line">
+      <strong>{{ img }}</strong>
+      <input type="text" data-img="{{ img }}" value="{{ ', '.join(tags.get(img, [])) }}">
+    </div>
+  {% endfor %}
+</div>
+
+<button id="saveTags">save tags</button>
+
+<script>
+document.getElementById('saveTags').onclick = async () => {
+  let payload = {};
+  document.querySelectorAll('input[data-img]').forEach(i => {
+    let img = i.dataset.img;
+    let tags = i.value.split(',').map(t => t.trim()).filter(t => t);
+    payload[img] = tags;
+  });
+
+  await fetch("/api/save-tags", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(payload)
+  });
+
+  alert("saved!");
+};
+</script>
+
+</body>
+</html>

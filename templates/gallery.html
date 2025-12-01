@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- 🌈 MIFFY INFOGRAPHIC BANNER (PUT THIS FIRST) -->
+<div class="info-banner fade-soft">
+  <img src="/static/img/miffy_facts.png"
+       class="info-banner-img"
+       alt="miffy infographic">
+</div>
+
+
+<section class="gallery-header-wrap fade-soft">
+  <h2 class="gallery-header">{{ category }}</h2>
+
+  <div class="tag-row">
+    {% if available_tags %}
+      <span class="tag-label">filter by tag:</span>
+      <a href="{{ url_for('gallery', category=category) }}"
+         class="tag-pill {% if not active_tag %}tag-pill--active{% endif %}">
+        all
+      </a>
+      {% for t in available_tags %}
+        <a href="{{ url_for('gallery', category=category, tag=t) }}"
+           class="tag-pill {% if active_tag == t %}tag-pill--active{% endif %}">
+          {{ t }}
+        </a>
+      {% endfor %}
+    {% else %}
+      <span class="tag-label tag-label--muted">no tags yet, just vibes.</span>
+    {% endif %}
+  </div>
+</section>
+
+<!-- 🧁 WALLPAPERS GO HERE (SCRAPBOOK CAROUSEL) -->
+<div class="scrapbook-carousel fade-soft">
+  {% for item in items %}
+    <div class="scrapbook-polaroid">
+      <img src="{{ url_for('static', filename=item.full) }}" alt="{{ item.name }}">
+      <p>{{ item.name }}</p>
+    </div>
+  {% endfor %}
+</div>
+
+
+
+{% endblock %}

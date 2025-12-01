@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="random-wrap fade-soft">
+
+  <div class="random-card">
+    <div class="polaroid-stack"></div>
+
+    <div class="polaroid">
+      <img src="{{ url_for('static', filename=item.thumb) }}" alt="{{ item.name }}">
+      
+      <div class="polaroid-caption">
+        {{ item.name }}
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-deck">
+    
+    {% if category %}
+      <a href="{{ url_for('gallery', category=category) }}" class="glass-btn">
+        ← {{ category }}
+      </a>
+    {% else %}
+      <a href="{{ url_for('gallery', category='wallpapers') }}" class="glass-btn">
+        ← gallery
+      </a>
+    {% endif %}
+
+    <a href="{{ url_for('static', filename=item.thumb) }}" download class="glass-btn" title="Save this memory">
+      save ✨
+    </a>
+
+    <a href="{{ url_for('random_art') }}" class="glass-btn primary">
+      another one ➜
+    </a>
+
+  </div>
+
+</section>
+
+{% endblock %}
